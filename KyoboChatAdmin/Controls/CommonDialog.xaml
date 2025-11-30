@@ -1,0 +1,45 @@
+﻿<UserControl x:Class="KyoboChatAdmin.Controls.CommonDialog"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:child="clr-namespace:MahApps.Metro.SimpleChildWindow;assembly=MahApps.Metro.SimpleChildWindow">
+
+    <child:ChildWindow x:Name="DialogHost"
+                   Title=""
+                   IsModal="True"
+                   OverlayBrush="#80000000"
+                   CloseOnOverlay="False"
+                   ShowTitleBar="False"
+                   ShowCloseButton="False"
+                   HorizontalAlignment="Stretch"
+                   VerticalAlignment="Stretch"
+                       Margin="-10,0,0,0">
+
+        <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Border x:Name="DialogBorder"
+                    MinWidth="280"  
+                MaxWidth="800"
+        Padding="20"
+        CornerRadius="12"
+        Background="White"
+        SnapsToDevicePixels="True">
+
+                <StackPanel>
+                    <!-- 메시지 -->
+                    <TextBlock x:Name="DialogMessageText"
+                   Text="메시지"
+                   FontSize="16"
+                   FontWeight="Bold"
+                   Foreground="Black"
+                   TextWrapping="Wrap"
+                   TextAlignment="Center"
+                   Margin="0,0,0,20"/>
+
+                    <!-- 버튼 영역 -->
+                    <StackPanel x:Name="DialogButtonPanel"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </child:ChildWindow>
+</UserControl>

@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+https://go.microsoft.com/fwlink/?LinkID=208121.
+-->
+<Project>
+  <PropertyGroup>
+    <_PublishTargetUrl>D:\Project\KyoboChatServer\bin\Release\net8.0\publish\</_PublishTargetUrl>
+    <History>True|2025-10-16T18:10:34.2756740Z;True|2025-10-17T02:40:57.6843972+09:00;False|2025-10-17T02:40:03.4117170+09:00;True|2025-10-17T02:31:49.1341044+09:00;</History>
+    <LastFailureDetails />
+  </PropertyGroup>
+</Project>

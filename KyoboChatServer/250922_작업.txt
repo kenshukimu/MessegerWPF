@@ -1,0 +1,191 @@
+지금까지 진행된 전체 작업 정리
+1. 서버 (KyoboChatServer)
+✔️ 아키텍처
+
+ASP.NET Core 8 Web API + SignalR
+
+Oracle DB + Dapper + Stored Procedure 기반
+
+JWT 인증/인가 적용
+
+Swagger 연동으로 테스트 가능
+
+✔️ DB & Stored Procedure
+
+Users/Departments
+
+사용자, 부서, 직위/직책 코드
+
+FK 제약 (USERS.DEPT_ID → DEPARTMENTS.DEPT_ID)
+
+Rooms/Messages
+
+채팅방 및 메시지 저장/조회
+
+Notices
+
+SP_INSERT_NOTICE, SP_GET_NOTICES
+
+공지 등록 → DB 저장 + Broadcast
+
+Files
+
+SP_INSERT_FILE, SP_GET_FILES
+
+파일 메타데이터 등록/조회
+
+✔️ Service 계층
+
+UserService → 로그인/인증
+
+ChatService → 메시지 저장/조회
+
+NoticeService → 공지 저장/조회
+
+FileService → 파일 업로드/다운로드 + 메타 저장
+
+✔️ Hub
+
+ChatHub
+
+접속 관리 (UserId + ConnectionId + IP)
+
+JoinRoom → 과거 메시지 20개 로드
+
+SendMessage → DB 저장 + 그룹 브로드캐스트
+
+AdminHub
+
+공지사항 Broadcast
+
+특정 사용자 강제 로그아웃
+
+✔️ Controller
+
+AuthController → 로그인 → JWT 토큰 발급
+
+ChatController → 메시지 API
+
+AdminController
+
+ActiveUsers (현재 접속자 조회)
+
+ForceLogout
+
+PushNotice (공지 저장 + Broadcast)
+
+GetNotices (공지 목록 조회)
+
+FileController
+
+Upload
+
+List
+
+Download
+
+✔️ 보안
+
+JWT 기반 토큰 발급
+
+[Authorize] → 로그인 필요 API 보호
+
+[Authorize(Roles="Admin")] → 관리자 전용 기능 보호
+
+✔️ 현재 서버 상태
+
+채팅, 공지, 파일 업로드/다운로드, 관리자 기능 모두 동작 가능한 수준
+
+운영 단계에서는 로그/감사 기록 + 파일 다운로드 경로 보호 추가 필요
+
+2. 관리자 클라이언트 (KyoboChatAdmin)
+✔️ UI (WPF + MahApps.Metro)
+
+MainWindow
+
+TabControl 구조
+
+접속자 관리 탭
+
+DataGrid: ConnectionId, UserId, IP
+
+강퇴 버튼
+
+공지사항 관리 탭
+
+입력 박스(제목/내용) + 발송 버튼
+
+DataGrid: 과거 공지 목록
+
+Metro UI 스타일 적용 (Light.Blue 테마)
+
+✔️ 기능
+
+/api/admin/activeUsers → 접속자 목록 바인딩
+
+/api/admin/forceLogout/{id} → 강퇴
+
+/api/admin/pushNotice → 공지 등록
+
+/api/admin/notices → 과거 공지 리스트 바인딩
+
+3. 사용자 클라이언트 (KyoboChatClient)
+✔️ 현재 진행
+
+LoginWindow
+
+UserId / Password 입력
+
+서버 /api/auth/login 호출 → JWT 토큰 저장 (JwtTokenManager)
+
+성공 시 MainWindow로 전환
+
+Metro UI 적용
+
+Light.Blue 테마
+
+MahApps.Metro 기반 MetroWindow
+
+✔️ 계획된 MainWindow
+
+좌측: 조직도(TreeView)
+
+중앙: 채팅창(ListBox)
+
+우측: 참여자 목록 + 파일 목록
+
+하단: 메시지 입력창 + 전송 버튼 + 파일 첨부 버튼
+
+SignalR 이벤트 처리:
+
+ReceiveMessage → 메시지 수신
+
+LoadMessages → 과거 메시지 로드
+
+ReceiveNotice → 공지 팝업
+
+ForceLogout → 강제 로그아웃 처리
+
+✅ 미완료 / 향후 과제
+
+KyoboChatClient → MainWindow
+
+채팅 UI 완성
+
+SignalR 연결 + JWT 인증 포함
+
+메시지 송수신, 공지 수신, 파일 업로드 UI 연결
+
+파일 다운로드 보안 강화
+
+현재는 물리 경로 노출 → 반드시 FILE_ID 기반으로 접근하도록 수정
+
+로그/감사 기능
+
+관리자 액션, 공지 등록, 접속 로그 DB 기록
+
+운영환경 준비
+
+HTTPS, 배포 스크립트
+
+Oracle 계정 권한 최소화

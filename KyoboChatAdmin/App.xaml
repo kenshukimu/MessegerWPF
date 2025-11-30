@@ -1,0 +1,44 @@
+﻿<Application x:Class="KyoboChatAdmin.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- MahApps 기본 컨트롤/폰트 -->
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Controls.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Fonts.xaml" />
+
+                <!-- Light + Blue 테마 -->
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Themes/Light.Blue.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- ✅ Pretendard 전역 스타일 -->
+            <Style TargetType="TextBlock">
+                <Setter Property="FontFamily" 
+                        Value="pack://application:,,,/KyoboChatClient;component/Fonts/#Pretendard"/>
+            </Style>
+            <Style TargetType="Button">
+                <Setter Property="FontFamily" 
+                        Value="pack://application:,,,/KyoboChatClient;component/Fonts/#Pretendard"/>
+            </Style>
+            <!--<Style TargetType="TabControl">
+                <Setter Property="FontFamily" 
+                        Value="pack://application:,,,/KyoboChatClient;component/Fonts/#Pretendard"/>
+            </Style>
+            <Style TargetType="TabItem">
+                <Setter Property="FontFamily" 
+                        Value="pack://application:,,,/KyoboChatClient;component/Fonts/#Pretendard"/>
+            </Style>-->
+            <Style TargetType="ComboBox">
+                <Setter Property="FontFamily" 
+                        Value="pack://application:,,,/KyoboChatClient;component/Fonts/#Pretendard"/>
+            </Style>
+            <Style TargetType="ComboBoxItem" BasedOn="{StaticResource {x:Type ComboBoxItem}}">
+                <Setter Property="FontFamily" 
+                        Value="pack://application:,,,/KyoboChatClient;component/Fonts/#Pretendard"/>
+            </Style>
+            
+
+        </ResourceDictionary>        
+    </Application.Resources>
+</Application>

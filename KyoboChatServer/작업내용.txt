@@ -1,0 +1,132 @@
+1️⃣ DB 스키마 & Stored Procedure 확정
+
+USERS, DEPARTMENTS, ROOMS, MESSAGES, FILES, NOTICES 테이블 정의
+
+핵심 SP (예: SP_SAVE_MESSAGE, SP_GET_MESSAGES, SP_INSERT_NOTICE) 작성
+
+👉 여기서 먼저 데이터 모델과 데이터 흐름을 확정
+
+2️⃣ ASP.NET Core 서버 (SignalR + REST API) 뼈대 만들기
+
+ChatHub 생성 (메시지 전송/공지사항 Push 등)
+
+REST Controller 생성 (조직도 조회, 파일 다운로드 등)
+
+Dapper + Oracle 연결 테스트 (SP 호출 성공 여부 확인)
+
+👉 서버에서 DB → 클라이언트까지 최소한의 end-to-end 데이터 흐름 확인
+
+3️⃣ WPF 클라이언트 (Metro UI) 프로토타입
+
+로그인 화면, 채팅 화면, 조직도 트리 기본 UI 구현
+
+SignalR 클라이언트 연결 → 메시지 송수신 테스트
+
+👉 아직 디자인/부가기능은 최소화
+
+4️⃣ 파일 공유 & 공지사항 기능 추가
+
+파일 업로드/다운로드 API
+
+공지사항 DB + 서버 Push 기능 구현
+
+WPF에서 파일 첨부/공지 팝업 UI 추가
+
+5️⃣ 관리자 기능 & 모니터링
+
+관리자 전용 화면 (현재 접속자 모니터링, 강퇴, 공지등록)
+
+서버 리소스 모니터링 (CPU/Memory → SignalR Push)
+
+6️⃣ 보안 & 배포
+
+JWT 인증/인가 추가
+
+Oracle 계정 최소 권한 (SP 전용 권한만 부여)
+
+WPF 배포 (ClickOnce/MSIX)
+
+
+===============================
+DB가 Oracle → SP 사용이 일반적이며, 대규모 트래픽에 안정적
+
+보안/감사 필요 → 기업용 메신저라면, 로그/이력 관리가 필수 → SP에서 강제 가능
+
+확장성 → 나중에 모바일/웹에서 같은 DB를 쓰더라도 SP API만 호출하면 동일하게 동작
+
+++++++++++++++++++++++++++++++++++++++
+
+1. DB & Stored Procedure 준비
+
+USERS, DEPARTMENTS, ROOMS, ROOM_USERS, MESSAGES, FILES, NOTICES 테이블 생성
+
+로그인(SP_LOGIN_USER), 메시지 저장(SP_SAVE_MESSAGE), 메시지 조회(SP_GET_MESSAGES) SP 작성
+
+👉 서버가 DB랑 실제로 붙어서 돌아갈 준비
+
+2. 서버에서 SP 호출 테스트
+
+AuthController → SP_LOGIN_USER 호출 (로그인 검증)
+
+ChatService → SP_SAVE_MESSAGE 호출 (메시지 저장)
+
+Swagger로 API 테스트 (로그인 성공/실패, 메시지 저장)
+
+3. SignalR ↔ DB 연동
+
+ChatHub.SendMessage() → SP 호출 → DB에 메시지 저장
+
+저장된 메시지를 해당 Room 사용자에게 Broadcast
+
+4. 클라이언트 프로토타입 연결
+
+WPF Metro UI → SignalR Hub 연결 테스트
+
+로그인 UI → 서버 API 호출 (AuthController)
+
+채팅창 UI → Hub 연결 후 메시지 주고받기
+
+5. 부가 기능 확장
+
+조직도 (SP_GET_ORG_TREE) → WPF TreeView에 바인딩
+
+공지사항 등록/Push → 관리자 기능 추가
+
+파일 업로드/다운로드 API 구현
+
+======================================================
+
+서버 관리자 화면 구성 (예상)
+1. 로그인 후 Admin UI 접속
+
+별도의 관리자 계정 (DB USERS 테이블에 Role 구분)
+
+일반 사용자와 분리된 Admin 전용 WPF 앱 or 같은 앱 내 Admin 탭
+
+2. 메인 탭 구성
+
+접속자 현황
+
+DataGrid: UserId, UserName, RoomId, 접속시간
+
+“강퇴” 버튼 (Hub 연결 종료)
+
+공지사항 관리
+
+공지 작성 → DB 저장 → SignalR 브로드캐스트
+
+공지 목록 관리 (수정/삭제)
+
+채팅방 관리
+
+현재 Room 목록 표시
+
+방별 접속자 수 표시
+
+방 삭제/초기화 기능
+
+시스템 상태 (옵션)
+
+서버 CPU/Memory (PerformanceCounter or REST API)
+
+메시지 전송 건수/파일 전송량

@@ -1,0 +1,249 @@
+﻿<mah:MetroWindow x:Class="KyoboChatClient.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+        xmlns:controls="clr-namespace:KyoboChatClient.Controls"
+        Title="ZTO Chat - 로그인"
+        Height="500" Width="380"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowTitleBar="False"
+        ShowCloseButton="False"
+        ShowMinButton="False"
+        ShowMaxRestoreButton="False">
+
+    <!-- ✅ 둥근 모서리 + 그림자 -->
+    <Border CornerRadius="20"
+            BorderBrush="#40FFFFFF" BorderThickness="1"
+            SnapsToDevicePixels="True"
+            MouseLeftButtonDown="Border_MouseLeftButtonDown">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="25"
+                              ShadowDepth="0"
+                              Opacity="0.4"
+                              Color="Black"/>
+        </Border.Effect>
+
+        <!-- ✅ 교보 CI 컬러 배경 (블루 → 그린 그라데이션) -->
+        <Border.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="#0067A3" Offset="0.0"/>
+                <!-- Kyobo Blue -->
+                <GradientStop Color="#8DC63F" Offset="1.0"/>
+                <!-- Kyobo Green -->
+            </LinearGradientBrush>
+        </Border.Background>
+
+        <Grid Margin="30">
+            <!--<TextBlock Text="Trial"
+           Foreground="White"
+           FontSize="14"
+           FontWeight="Bold"
+           HorizontalAlignment="Left"
+           VerticalAlignment="Top"
+           Margin="5,5,0,0"
+           Opacity="0.8"/>-->
+            <!-- 상단 닫기 버튼 -->
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Top"
+                        Margin="0,10,10,0">
+                <Button x:Name="BtnClose"
+                        Width="35" Height="35"
+                        Content="✕"
+                        FontSize="14"
+                        Background="Transparent"
+                        Foreground="White"
+                        BorderBrush="Transparent"
+                        Cursor="Hand"
+                        Click="BtnClose_Click">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border CornerRadius="6"
+                                                Background="{TemplateBinding Background}">
+                                            <ContentPresenter HorizontalAlignment="Center"
+                                                              VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#E81123"/>
+                                    <!-- hover 빨강 -->
+                                    <Setter Property="Foreground" Value="White"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter Property="Background" Value="#C50F1F"/>
+                                    <!-- 클릭시 진빨강 -->
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+            </StackPanel>
+
+            <!-- 메인 컨텐츠 -->
+            <StackPanel VerticalAlignment="Center">
+
+                <!-- 아이콘 -->
+                <TextBlock Text="👤"
+                           FontSize="48"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,10"/>
+
+                <!-- 타이틀 -->
+                <TextBlock Text="건설공제조합 메신저"
+                           FontSize="22"
+                           FontWeight="Bold"
+                           Foreground="White"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,30"/>
+
+                <!-- User ID -->
+                <DockPanel Margin="0,0,0,15">
+                    <TextBlock Text="📧"
+                               FontSize="16"
+                               VerticalAlignment="Center"
+                               Margin="0,0,5,0"/>
+                    <TextBox x:Name="txtUserId"
+                             Height="40"
+                             FontSize="16"
+                             VerticalContentAlignment="Center"
+                             mah:TextBoxHelper.Watermark="아이디"/>
+                </DockPanel>
+
+                <!-- Password -->
+                <DockPanel Margin="0,0,0,15">
+                    <TextBlock Text="🔒"
+                               FontSize="16"
+                               VerticalAlignment="Center"
+                               Margin="0,0,5,0"/>
+                    <PasswordBox x:Name="txtPassword"
+                                 Height="40"
+                                 FontSize="16"
+                                 VerticalContentAlignment="Center"
+                                 mah:TextBoxHelper.Watermark="비밀번호"/>
+                </DockPanel>
+
+                <!-- 접속 IP -->
+                <DockPanel Margin="0,0,0,15">
+                    <TextBlock Text="🌐"
+               FontSize="16"
+               VerticalAlignment="Center"
+               Margin="0,0,5,0"/>
+                    <TextBox x:Name="txtIpAddress"
+                 Height="40"
+                 FontSize="16"
+                 VerticalContentAlignment="Center"
+                 mah:TextBoxHelper.Watermark="접속 IP"/>  
+                </DockPanel>
+
+                <!-- 옵션 영역 -->
+                <DockPanel Margin="0,0,0,20">
+                    <CheckBox x:Name="chkRemember"
+              Content="로그인 정보 저장"
+              Foreground="White"
+              DockPanel.Dock="Left"/>
+
+                    <!-- 사용자 등록 버튼 -->
+                    <Button x:Name="btnRegister"
+            Content="사용자 등록"
+            Margin="120,0,0,0"
+            Height="30"
+            Foreground="White"
+            Background="#8DC63F"
+            BorderBrush="Transparent"
+            Cursor="Hand"
+            Click="BtnRegister_Click" Width="91"
+                            Visibility="Collapsed">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="FontSize" Value="14"/>
+                                <Setter Property="FontWeight" Value="Bold"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border CornerRadius="6"
+                                    Background="{TemplateBinding Background}">
+                                                <ContentPresenter HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"/>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="#6FAF2E"/>
+                                        <!-- Hover 진한 그린 -->
+                                    </Trigger>
+                                    <Trigger Property="IsPressed" Value="True">
+                                        <Setter Property="Background" Value="#588C24"/>
+                                        <!-- Pressed 더 진한 그린 -->
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                </DockPanel>
+                <!-- 로그인 버튼 -->
+                <Button x:Name="btnLogin"
+        Content="로그인"
+        Height="40"
+        FontWeight="Bold"
+        Foreground="White"
+        Cursor="Hand"
+        Click="BtnLogin_Click">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Background" Value="#3396CC"/>
+                            <!-- 기본 (밝은 블루) -->
+                            <Setter Property="Foreground" Value="White"/>
+                            <Setter Property="BorderBrush" Value="Transparent"/>
+                            <Setter Property="FontSize" Value="16"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border CornerRadius="8"
+                                                 Background="{TemplateBinding Background}">
+                                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#0067A3"/>
+                                    <!-- Hover (교보 블루) -->
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter Property="Background" Value="#004C7A"/>
+                                    <!-- Pressed -->
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+            </StackPanel>
+
+            <!-- ✅ 공용 다이얼로그 추가 -->
+            <controls:CommonDialog x:Name="AppDialog"/>
+
+            <!-- ✅ ZTO Systems 표기 -->
+            <TextBlock Text="ⓒ ZTO Systems"
+               Foreground="White"
+               FontSize="12"
+               HorizontalAlignment="Center"
+               VerticalAlignment="Bottom"
+               Margin="0,0,0,10"
+               Opacity="0.7"/>
+        </Grid>
+    </Border>
+</mah:MetroWindow>

@@ -1,0 +1,43 @@
+﻿<mah:MetroWindow x:Class="KyoboChatClient.Views.RegisterWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+        Title="사용자 등록"
+        Height="400" Width="350"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        ShowTitleBar="True"
+        ShowCloseButton="True">
+
+    <Grid Margin="20">
+        <StackPanel>
+            <TextBlock Text="사용자 등록"
+                       FontSize="20"
+                       FontWeight="Bold"
+                       Margin="0,0,0,20"
+                       HorizontalAlignment="Center"/>
+
+            <TextBox x:Name="txtNewUserId"
+                     Height="35"
+                     Margin="0,0,0,10"
+                     mah:TextBoxHelper.Watermark="아이디"/>
+
+            <PasswordBox x:Name="txtNewPassword"
+                         Height="35"
+                         Margin="0,0,0,10"
+                         mah:TextBoxHelper.Watermark="비밀번호"/>
+
+            <PasswordBox x:Name="txtConfirmPassword"
+                         Height="35"
+                         Margin="0,0,0,20"
+                         mah:TextBoxHelper.Watermark="비밀번호 확인"/>
+
+            <Button Content="등록"
+                    Height="40"
+                    Background="#0067A3"
+                    Foreground="White"
+                    FontWeight="Bold"
+                   />
+        </StackPanel>
+    </Grid>
+</mah:MetroWindow>

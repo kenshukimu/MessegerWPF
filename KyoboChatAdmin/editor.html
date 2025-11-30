@@ -1,0 +1,38 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <!-- 로컬 TinyMCE -->
+    <script src="./tinymce/tinymce.min.js"></script>
+    <script>
+        tinymce.init({
+            selector: '#editor',
+            height: 400,
+            menubar: false,
+            plugins: 'lists link image table code fullscreen',
+            toolbar: 'undo redo | fontselect fontsizeselect | bold italic underline | forecolor backcolor | bullist numlist | link image table | code fullscreen',
+            fontsize_formats: '8pt 10pt 12pt 14pt 16pt 18pt 24pt 36pt',
+            font_formats: 'Arial=arial,helvetica,sans-serif;' +
+                'Times New Roman=times new roman,times;' +
+                'Courier New=courier new,courier,monospace;' +
+                '맑은 고딕=Malgun Gothic,sans-serif;' +
+                '굴림=Gulim,sans-serif;' +
+                '바탕=Batang,serif',
+            branding: false
+        });
+
+        // ✅ Base64 + UTF-8 안전하게 반환
+        function getEditorContent() {
+            return btoa(encodeURIComponent(tinymce.activeEditor.getContent()));
+        }
+
+        // ✅ HTML 직접 설정
+        function setEditorContent(content) {
+            tinymce.activeEditor.setContent(content);
+        }
+    </script>
+</head>
+<body>
+    <textarea id="editor"></textarea>
+</body>
+</html>

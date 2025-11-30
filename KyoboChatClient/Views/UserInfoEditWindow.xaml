@@ -1,0 +1,203 @@
+﻿<mui:MetroWindow x:Class="KyoboChatClient.Views.UserInfoEditWindow"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:mui="http://metro.mahapps.com/winfx/xaml/controls"
+                 xmlns:controls="clr-namespace:KyoboChatClient.Controls"
+                 Title="사용자 정보"
+                 Height="460" Width="420"
+                 WindowStartupLocation="CenterOwner"
+                 WindowStyle="None"
+                 ResizeMode="NoResize"
+                 ShowTitleBar="False"
+                 ShowCloseButton="False"
+                 AllowsTransparency="False"
+                 Background="Transparent">
+
+    <Border CornerRadius="8"
+            BorderBrush="#444"
+            BorderThickness="2"
+            Background="White"
+            SnapsToDevicePixels="True"
+            Margin="5">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="15" ShadowDepth="0" Opacity="0.5" Color="Black"/>
+        </Border.Effect>
+
+        <!-- ✅ 루트 Grid : 본문 + 오버레이 레이어 분리 -->
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="40"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- 🟦 타이틀바 -->
+            <Border Grid.Row="0"
+                    Background="#2B579A"
+                    CornerRadius="6,6,0,0"
+                    MouseLeftButtonDown="CustomTitleBar_MouseLeftButtonDown">
+                <DockPanel LastChildFill="True">
+                    <TextBlock Text="개인정보 변경"
+                               Foreground="White"
+                               FontSize="16"
+                               FontWeight="Bold"
+                               VerticalAlignment="Center"
+                               Margin="10,0"/>
+                    <Button Content="✖"
+                            DockPanel.Dock="Right"
+                            Width="30" Height="30"
+                            Background="Transparent"
+                            Foreground="White"
+                            BorderThickness="0"
+                            FontSize="14"
+                            Cursor="Hand"
+                            Margin="240,0,0,0"
+                            Click="CloseButton_Click"/>
+                </DockPanel>
+            </Border>
+
+            <!-- 🟩 본문 -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="20" Orientation="Vertical">
+
+                    <!-- 부서 -->
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="부서명:" VerticalAlignment="Center" FontWeight="Bold" FontSize="14"/>
+                        <ComboBox x:Name="cmbDepartment"
+                                  Grid.Column="1"
+                                  Margin="5,0,0,0"
+                                  Height="28"
+                                  ItemsSource="{Binding Departments}"
+                                  DisplayMemberPath="Dept_Name"
+                                  SelectedValuePath="Dept_Id"/>
+                    </Grid>
+
+                    <!-- 사용자 ID -->
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="사용자 ID:" VerticalAlignment="Center" FontWeight="Bold" FontSize="14"/>
+                        <TextBox x:Name="txtUserId"
+                                 Grid.Column="1"
+                                 Margin="5,0,0,0"
+                                 Height="28"
+                                 IsReadOnly="True"
+                                 Background="#f3f3f3"/>
+                    </Grid>
+
+                    <!-- 사용자명 -->
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="이름:" VerticalAlignment="Center" FontWeight="Bold" FontSize="14"/>
+                        <TextBox x:Name="txtUserName"
+                                 Grid.Column="1"
+                                 Margin="5,0,0,0"
+                                 Height="28"/>
+                    </Grid>
+
+                    <!-- 직위 -->
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="직위:" VerticalAlignment="Center" FontWeight="Bold" FontSize="14"/>
+                        <ComboBox x:Name="cmbPosition"
+                                  Grid.Column="1"
+                                  Margin="5,0,0,0"
+                                  Height="28"
+                                  ItemsSource="{Binding PositionList}"/>
+                    </Grid>
+
+                    <!-- 직책 -->
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="직책:" VerticalAlignment="Center" FontWeight="Bold" FontSize="14"/>
+                        <ComboBox x:Name="cmbTitle"
+                                  Grid.Column="1"
+                                  Margin="5,0,0,0"
+                                  Height="28"
+                                  ItemsSource="{Binding TitleList}"/>
+                    </Grid>
+
+                    <!-- 전화번호 -->
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="전화번호:" VerticalAlignment="Center" FontWeight="Bold" FontSize="14"/>
+                        <TextBox x:Name="txtPhone"
+                                 Grid.Column="1"
+                                 Margin="5,0,0,0"
+                                 Height="28"/>
+                    </Grid>
+
+                    <!-- 휴대폰 -->
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="휴대폰:" VerticalAlignment="Center" FontWeight="Bold" FontSize="14"/>
+                        <TextBox x:Name="txtHPhone"
+                                 Grid.Column="1"
+                                 Margin="5,0,0,0"
+                                 Height="28"
+                                 PreviewTextInput="txtHPhone_PreviewTextInput"
+                                 TextChanged="txtHPhone_TextChanged"/>
+                    </Grid>
+
+                    <!-- 이메일 -->
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="이메일:" VerticalAlignment="Center" FontWeight="Bold" FontSize="14"/>
+                        <TextBox x:Name="txtEmail"
+                                 Grid.Column="1"
+                                 Margin="5,0,0,0"
+                                 Height="28"/>
+                    </Grid>
+
+                    <!-- 버튼 -->
+                    <StackPanel Orientation="Horizontal"
+                                HorizontalAlignment="Right"
+                                Margin="0,20,0,0">
+                        <Button x:Name="btnSaveUser"
+                                Content="저장"
+                                Width="100"
+                                Height="34"
+                                Background="#2B579A"
+                                Foreground="White"
+                                FontWeight="Bold"
+                                Click="BtnSaveUser_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ✅ Overlay Dialog -->
+            <Grid x:Name="DialogOverlay"
+          Background="#80000000"
+          Visibility="Collapsed"
+          Panel.ZIndex="9999">
+                <controls:InlineDialog x:Name="InlineDialog"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Center"/>
+            </Grid>
+
+        </Grid>
+    </Border>
+</mui:MetroWindow>

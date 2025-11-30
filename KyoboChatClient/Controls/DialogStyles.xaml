@@ -1,0 +1,23 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+                    xmlns:dialogs="clr-namespace:MahApps.Metro.Controls.Dialogs;assembly=MahApps.Metro">
+
+    <!-- ✅ BaseMetroDialog 스타일 -->
+    <Style TargetType="{x:Type dialogs:BaseMetroDialog}">
+        <Setter Property="Width" Value="600"/>
+        <Setter Property="MaxWidth" Value="800"/>
+        <Setter Property="DialogTitleFontSize" Value="16"/>
+        <Setter Property="DialogMessageFontSize" Value="14"/>
+    </Style>
+
+    <!-- ✅ 메시지 TextBlock 폭 넓히기 -->
+    <Style TargetType="TextBlock" x:Key="DialogMessageTextBlockStyle">
+        <Setter Property="TextWrapping" Value="NoWrap"/>
+        <!-- 줄바꿈 제거 -->
+        <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+        <!-- 길면 ... -->
+        <Setter Property="MaxWidth" Value="700"/>
+        <!-- 충분히 넓게 -->
+    </Style>
+</ResourceDictionary>

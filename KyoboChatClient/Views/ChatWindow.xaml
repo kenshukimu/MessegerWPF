@@ -1,0 +1,403 @@
+﻿<mui:MetroWindow x:Class="KyoboChatClient.ChatWindow"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:mui="http://metro.mahapps.com/winfx/xaml/controls"
+                 xmlns:models="clr-namespace:KyoboChatClient.Models"
+                 xmlns:Properties="clr-namespace:KyoboChatClient"
+                 xmlns:controls="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
+                 xmlns:emoji="clr-namespace:Emoji.Wpf;assembly=Emoji.Wpf"
+                 Title="채팅"
+                 ShowInTaskbar="True"
+                 Height="600" Width="700"
+                 MinWidth="600"
+                 MinHeight="500"
+                 WindowStartupLocation="CenterScreen"
+                 Background="#E5DDD5"
+                 WindowStyle="None"
+                 ShowTitleBar="False"
+                 ShowCloseButton="False"
+                 ShowMinButton="False"
+                 ShowMaxRestoreButton="False">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- 🟦 타이틀바 -->
+        <Border Grid.Row="0" Background="#00285a" MouseLeftButtonDown="CustomTitleBar_MouseLeftButtonDown">
+            <DockPanel LastChildFill="True">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="채팅방"
+                               Foreground="White"
+                               FontSize="16"
+                               FontWeight="Bold"
+                               Margin="10,0,0,0"/>
+                    <TextBlock Text="{Binding RoomId, RelativeSource={RelativeSource AncestorType=mui:MetroWindow}}"
+                               Foreground="LightGray"
+                               FontSize="13"
+                               Margin="8,0,0,0"/>
+                </StackPanel>
+                <Button Content="✖"
+                        DockPanel.Dock="Right"
+                        Width="30"
+                        Background="Transparent"
+                        Foreground="White"
+                        BorderThickness="0"
+                        FontSize="14"
+                        Margin="280,0,10,0"
+                        Click="CloseButton_Click"/>
+            </DockPanel>
+        </Border>
+
+        <!-- 🟩 본문 -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- ✅ 참여자 목록 -->
+            <GroupBox Grid.Column="0" Margin="5" Padding="0" Background="White" BorderBrush="#DDDDDD">
+                <GroupBox.Header>
+                    <DockPanel LastChildFill="False">
+                        <TextBlock Text="참여자"
+                                   FontWeight="Bold"
+                                   FontSize="14"
+                                   Foreground="White"
+                                   Margin="5,0,0,0"
+                                   VerticalAlignment="Center"
+                                   DockPanel.Dock="Left"/>
+                        <TextBlock Text="{Binding Participants.Count, 
+                                          RelativeSource={RelativeSource AncestorType=mui:MetroWindow}, 
+                                          StringFormat=({0}명)}"
+                                   FontSize="12"
+                                   Foreground="White"
+                                   Margin="0,0,8,0"
+                                   VerticalAlignment="Center"
+                                   DockPanel.Dock="Right"/>
+                    </DockPanel>
+                </GroupBox.Header>
+
+                <ListBox x:Name="ParticipantList"
+                         ItemsSource="{Binding Participants}"
+                         BorderThickness="0"
+                         Background="White"
+                         ScrollViewer.VerticalScrollBarVisibility="Auto">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate DataType="{x:Type models:User}">
+                            <StackPanel Orientation="Horizontal" Margin="5">
+                                <Ellipse Width="10" Height="10" Margin="0,0,5,0">
+                                    <Ellipse.Style>
+                                        <Style TargetType="Ellipse">
+                                            <Setter Property="Fill" Value="Gray"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsOnline}" Value="True">
+                                                    <Setter Property="Fill" Value="LimeGreen"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Ellipse.Style>
+                                </Ellipse>
+                                <TextBlock Text="{Binding User_Name}"
+                                           FontSize="14"
+                                           FontWeight="SemiBold"
+                                           VerticalAlignment="Center">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground" Value="Gray"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsOnline}" Value="True">
+                                                    <Setter Property="Foreground" Value="Black"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </GroupBox>
+
+            <!-- ✅ 채팅 영역 -->
+            <Grid Grid.Column="1" Margin="5" Background="White">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- 🟧 메시지 리스트 -->
+                <ListBox x:Name="ChatMessages"
+                         Grid.Row="0"
+                         Background="White"
+                         BorderThickness="0"
+                         ScrollViewer.CanContentScroll="False" 
+                    VirtualizingStackPanel.IsVirtualizing="False"
+                         FontSize="{Binding ElementName=FontSizeSelector, Path=SelectedValue}"
+                         ItemsSource="{Binding Messages, RelativeSource={RelativeSource AncestorType=mui:MetroWindow}}">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="Focusable" Value="False"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListBoxItem">
+                                        <ContentPresenter/>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+
+                    <ListBox.ItemTemplate>
+                        <DataTemplate DataType="{x:Type models:ChatMessage}">
+                            <Grid>
+
+                                <!-- ✅ 날짜 구분선 -->
+                                <Grid Margin="0,10,0,10" HorizontalAlignment="Stretch" VerticalAlignment="Center">
+                                    <Grid.Style>
+                                        <Style TargetType="Grid">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsDateSeparator}" Value="True">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Grid.Style>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Rectangle Grid.Column="0" Height="1.8" Fill="#00285a"
+                                               VerticalAlignment="Center" HorizontalAlignment="Stretch"/>
+                                    <Border Grid.Column="1" Background="#00285a" Padding="15,2" CornerRadius="10"
+                                            HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding DisplayDate}" FontSize="12" FontWeight="Bold"
+                                                   Foreground="White" HorizontalAlignment="Center"/>
+                                    </Border>
+                                    <Rectangle Grid.Column="2" Height="1.8" Fill="#00285a"
+                                               VerticalAlignment="Center" HorizontalAlignment="Stretch"/>
+                                </Grid>
+
+                                <!-- ✅ 일반/이미지 메시지 -->
+                                <Grid Margin="5">
+                                    <Grid.Style>
+                                        <Style TargetType="Grid">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsDateSeparator}" Value="True">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Grid.Style>
+
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- 🩶 상대방 메시지 -->
+                                    <Border Grid.Column="0" Background="#F1F0F0" CornerRadius="15,15,15,0"
+                                            Padding="10" Margin="5" HorizontalAlignment="Left" MaxWidth="350"
+                                            Visibility="{Binding Sender_Id, Converter={StaticResource UserIdToVisibilityConverter}, ConverterParameter=Other}">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Sender_Nm}" FontWeight="Bold" Foreground="Gray"
+                                                       FontSize="12" Margin="0,0,0,3"/>
+
+                                            <!-- 텍스트 -->
+                                            <emoji:TextBlock Text="{Binding Message}" 
+                                                       TextWrapping="Wrap"
+                                                       Foreground="Black"
+                                                       FontFamily="Segoe UI Emoji"
+                                                       Visibility="{Binding IsImage, Converter={StaticResource BoolToVisibilityInverseConverter}}">
+                                                <TextBlock.ContextMenu>
+                                                    <ContextMenu>
+                                                        <MenuItem Header="복사" Click="CopyText_Click"/>
+                                                    </ContextMenu>
+                                                </TextBlock.ContextMenu>
+                                            </emoji:TextBlock>
+
+                                            <!-- 이미지 -->
+                                            <Border BorderBrush="#DDDDDD" BorderThickness="1" CornerRadius="8" Padding="2"
+                                                    Margin="0,5,0,0" Background="White" MinHeight="120" VerticalAlignment="Top"
+                                                    Visibility="{Binding IsImage, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                <Image Source="{Binding ImagePath}" Stretch="Uniform"
+                                                       MaxWidth="200" MaxHeight="200"
+                                                       Cursor="Hand" VerticalAlignment="Top"
+                                                       MouseLeftButtonDown="Image_MouseLeftButtonDown">
+                                                    <Image.ContextMenu>
+                                                        <ContextMenu>
+                                                            <MenuItem Header="이미지 복사" Click="CopyImage_Click"/>
+                                                            <MenuItem Header="이미지 저장..." Click="SaveImage_Click"/>
+                                                        </ContextMenu>
+                                                    </Image.ContextMenu>
+                                                </Image>
+                                            </Border>
+
+                                            <TextBlock Text="{Binding Sent_At, StringFormat=t}" FontSize="10"
+                                                       Foreground="DarkGray" HorizontalAlignment="Right"/>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- 💚 내 메시지 -->
+                                    <Border Grid.Column="1" Background="#9FE870" CornerRadius="15,15,0,15"
+                                            Padding="10" Margin="5" HorizontalAlignment="Right" MaxWidth="350"
+                                            Visibility="{Binding Sender_Id, Converter={StaticResource UserIdToVisibilityConverter}, ConverterParameter=Me}">
+                                        <StackPanel>
+                                            <!-- 텍스트 -->
+                                            <emoji:TextBlock Text="{Binding Message}" 
+                                                       TextWrapping="Wrap"
+                                                       Foreground="Black"
+                                                       FontFamily="Segoe UI Emoji"
+                                                       Visibility="{Binding IsImage, Converter={StaticResource BoolToVisibilityInverseConverter}}"> 
+                                                <TextBlock.ContextMenu>
+                                                    <ContextMenu>
+                                                        <MenuItem Header="복사" Click="CopyText_Click"/>
+                                                    </ContextMenu>
+                                                </TextBlock.ContextMenu>
+                                            </emoji:TextBlock>
+
+                                            <!-- 이미지 -->
+                                            <Border BorderBrush="#DDDDDD" BorderThickness="1" CornerRadius="8" Padding="2"
+                                                    Margin="0,5,0,0" Background="White" MinHeight="120" VerticalAlignment="Top"
+                                                    Visibility="{Binding IsImage, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                <Image Source="{Binding ImagePath}" Stretch="Uniform"
+                                                       MaxWidth="200" MaxHeight="200"
+                                                       Cursor="Hand" VerticalAlignment="Top"
+                                                       MouseLeftButtonDown="Image_MouseLeftButtonDown">
+                                                    <Image.ContextMenu>
+                                                        <ContextMenu>
+                                                            <MenuItem Header="이미지 복사" Click="CopyImage_Click"/>
+                                                            <MenuItem Header="이미지 저장..." Click="SaveImage_Click"/>
+                                                        </ContextMenu>
+                                                    </Image.ContextMenu>
+                                                </Image>
+                                            </Border>
+
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                                <TextBlock Text="{Binding Sent_At, StringFormat=t}" FontSize="10" Foreground="Black"/>
+                                                <TextBlock Text="{Binding ReadMark}" Foreground="Black" FontSize="10" Margin="5,0,0,0"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <!-- ✅ 입력 영역 -->
+                <Grid Grid.Row="1" Background="#F9F9F9" Margin="10,5,10,10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- 툴바 -->
+                    <Grid Grid.Row="0" Margin="10,5,10,3" VerticalAlignment="Center">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Orientation="Horizontal">
+                            <Button x:Name="BtnFile" Width="30" Height="30" ToolTip="파일 전송"
+                                    Background="Transparent" BorderThickness="0" Cursor="Hand" Click="BtnFile_Click">
+                                <Image Source="pack://application:,,,/KyoboChatClient;component/Assets/Icons/file-transfer.png"
+                                       Width="22" Height="22" Stretch="Uniform"/>
+                            </Button>
+                            <Button x:Name="BtnImage" Width="30" Height="30" ToolTip="이미지 추가"
+                                    Background="Transparent" BorderThickness="0" Cursor="Hand" Click="BtnImage_Click">
+                                <Image Source="pack://application:,,,/KyoboChatClient;component/Assets/Icons/image.png"
+                                       Width="22" Height="22" Stretch="Uniform"/>
+                            </Button>
+                            <Button x:Name="BtnEmoji" Width="30" Height="30" ToolTip="이모티콘"
+                                    Background="Transparent" BorderThickness="0" Cursor="Hand"
+                                    Click="BtnEmoji_Click">
+                                    <Image Source="pack://application:,,,/KyoboChatClient;component/Assets/Icons/smile.png"
+                                    Width="22" Height="22" Stretch="Uniform"/>
+                            </Button>
+                        </StackPanel>
+
+                        <!-- 우측: 글자 크기 -->
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
+                            <TextBlock Text="글자 크기:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                            <ComboBox x:Name="FontSizeSelector" Width="80" SelectedValuePath="Content"
+                                      SelectedValue="{Binding Source={x:Static Properties:Settings.Default}, Path=ChatFontSize, Mode=TwoWay}"
+                                      VerticalAlignment="Center">
+                                <ComboBoxItem Content="12"/>
+                                <ComboBoxItem Content="14"/>
+                                <ComboBoxItem Content="16"/>
+                                <ComboBoxItem Content="18"/>
+                                <ComboBoxItem Content="20"/>
+                                <ComboBoxItem Content="24"/>
+                            </ComboBox>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- 입력창 -->
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" CornerRadius="20" BorderBrush="#CCCCCC" BorderThickness="1"
+                                Background="White" Padding="10,5" Margin="0,0,5,0">
+                            <ScrollViewer x:Name="InputScroll" VerticalScrollBarVisibility="Auto"
+                                          HorizontalScrollBarVisibility="Disabled" MaxHeight="150" Background="Transparent">
+                                <!--<TextBox x:Name="MessageInput" MinHeight="40" BorderThickness="0" Background="Transparent"
+                                         AcceptsReturn="True" TextWrapping="Wrap" VerticalAlignment="Top"
+                                         FontSize="{Binding ElementName=FontSizeSelector, Path=SelectedValue}"
+                                         FontFamily="Segoe UI Emoji"
+                                         TextChanged="MessageInput_TextChanged"
+                                         KeyDown="MessageInput_KeyDown"/>-->
+                                <!-- ✅ RichTextBox로 변경 -->
+                                <emoji:RichTextBox x:Name="MessageInput"
+                                             AcceptsReturn="True"
+                                             BorderThickness="0"
+                                             Background="Transparent"
+                                             FontSize="{Binding ElementName=FontSizeSelector, Path=SelectedValue}"
+                                             FontFamily="Segoe UI Emoji"   
+                                             VerticalAlignment="Top"
+                                             TextChanged="MessageInput_TextChanged"
+                                             KeyDown="MessageInput_KeyDown"/>     
+                            </ScrollViewer>
+                        </Border>
+
+                        <Border Grid.Column="1" CornerRadius="20" Background="#9FE870" BorderBrush="#9FE870"
+                                Width="60" Height="40" VerticalAlignment="Bottom">
+                            <Button Content="▶" Background="Transparent" BorderThickness="0" Foreground="Black"
+                                    FontSize="16" FontWeight="Bold" Click="SendButton_Click"/>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </Grid>
+        </Grid>
+
+        <!-- ✅ 로딩 오버레이 -->
+        <Grid x:Name="LoadingOverlay"
+              Background="#AA000000"
+              Visibility="Collapsed"
+              HorizontalAlignment="Stretch"
+              VerticalAlignment="Stretch"
+              Grid.ZIndex="999"
+              Grid.RowSpan="2">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                <controls:ProgressRing Width="60" Height="60" IsActive="True" />
+                <TextBlock Text="메시지를 불러오는 중..."
+                   Foreground="White"
+                   FontSize="14"
+                   Margin="0,10,0,0"
+                   HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Grid>
+
+    </Grid>
+</mui:MetroWindow>
